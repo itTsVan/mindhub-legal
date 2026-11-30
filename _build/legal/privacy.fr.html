@@ -1,5 +1,5 @@
   <h1>Politique de confidentialité de Mind Hub</h1>
-  <p class="muted">En vigueur à compter du 12 novembre 2026</p>
+  <p class="muted">En vigueur à compter du 12 novembre 2026 · Dernière mise à jour : 27 novembre 2026</p>
 
   <p>
     Mind Hub est une application de notes, de carnet, de journal et de
@@ -24,13 +24,13 @@
     enregistrements vocaux, photo de profil et réglages sont stockés
     uniquement sur votre appareil. Nous ne les recevons pas, sauf si vous
     les envoyez vous-même au chat IA (voir ci-dessous). Les événements du
-    calendrier de votre téléphone sont lus sur l’appareil afin de les
+    calendrier de votre appareil sont lus sur l’appareil afin de les
     afficher à côté de vos notes ; ils ne quittent jamais l’appareil.
   </p>
   <p>
     Comme nous n’en conservons pas de copie, ces données ne peuvent pas
     être récupérées si vous supprimez l’application, ou si vous perdez ou
-    remplacez votre téléphone. Utilisez Sauvegarde dans l’application pour
+    remplacez votre appareil. Utilisez Sauvegarde dans l’application pour
     exporter un fichier de sauvegarde (.zip) et conservez-le en lieu sûr.
     Le fichier de sauvegarde contient vos notes, vos médias et vos réglages
     sans chiffrement ; l’endroit où vous l’enregistrez (Fichiers, iCloud
@@ -54,20 +54,22 @@
     <tr>
       <td>
         <strong>Compte</strong> : adresse e-mail, pseudo, mot de passe
-        (stocké uniquement sous forme de hachage), ou l’identifiant de
-        compte issu de Se connecter avec Apple ou de la connexion avec
-        Google
+        (stocké uniquement sous forme de hachage) ; avec Se connecter avec
+        Apple ou la connexion avec Google, l’identifiant de votre compte
+        Apple ou Google et l’adresse e-mail qu’ils nous communiquent, le cas
+        échéant (avec Apple, éventuellement une adresse de relais privée)
       </td>
       <td>
         Créer votre compte, vous connecter, envoyer les codes de
         vérification et de réinitialisation du mot de passe, et rattacher
-        vos discussions et votre formule à votre personne.
+        vos discussions et votre forfait à votre personne.
       </td>
     </tr>
     <tr>
       <td>
         <strong>Chat IA</strong> : vos messages, les notes, projets et
-        tableaux que vous joignez, les entrées du carnet, du journal ou du
+        tableaux que vous joignez ou que vous autorisez le chat à trouver et
+        à lire, les entrées du carnet, du journal ou du
         calendrier que vous autorisez le chat à lire, ainsi que les images
         (JPEG, PNG, WebP, GIF) et documents (PDF, texte, Markdown, CSV,
         JSON, Word, Excel, PowerPoint) que vous joignez. Le chat n’accepte
@@ -97,11 +99,11 @@
         <strong>Utilisation</strong> : la part de votre quota d’IA que vous
         avez utilisée
       </td>
-      <td>Appliquer les limites de votre formule.</td>
+      <td>Appliquer les limites de votre forfait.</td>
     </tr>
     <tr>
       <td>
-        <strong>Achats</strong> : votre formule, le statut de votre
+        <strong>Achats</strong> : votre forfait, le statut de votre
         abonnement et votre historique d’achats
       </td>
       <td>
@@ -120,7 +122,9 @@
       <td>
         <strong>Statistiques</strong> : les fonctionnalités utilisées, sous
         forme de décomptes et d’identifiants, accompagnées d’un identifiant
-        d’instance de l’application, ainsi que votre localisation
+        d’instance de l’application et d’identifiants de l’appareil (tels
+        que l’identifiant iOS pour le fournisseur, IDFV), ainsi que votre
+        localisation
         approximative (pays, région ou ville), que Firebase et AppsFlyer
         déduisent de votre adresse IP
       </td>
@@ -135,10 +139,11 @@
     </tr>
     <tr>
       <td>
-        <strong>Sécurité</strong> : votre adresse IP et le User-Agent de
-        l’application (version de l’application et du système) dans les
-        journaux de requêtes et les sessions de connexion de notre
-        serveur ; sur iPhone ou iPad, un jeton Apple DeviceCheck
+        <strong>Sécurité</strong> : votre adresse IP dans les journaux de
+        requêtes et les compteurs de limitation des requêtes de notre
+        serveur ; le User-Agent de l’application (version de l’application
+        et du système) dans les journaux de requêtes et les enregistrements
+        des sessions de connexion ; sur iPhone ou iPad, un jeton Apple DeviceCheck. Les journaux d’erreurs de notre serveur peuvent aussi contenir un court extrait d’une réponse de l’IA ou les noms de fichiers d’un projet de code ; ils servent uniquement à trouver et corriger les erreurs
       </td>
       <td>
         Assurer la sécurité du service, limiter les requêtes répétées et
@@ -163,9 +168,13 @@
   <ul>
     <li>
       <strong>Anthropic</strong> exploite le modèle Claude qui rédige les
-      réponses du chat IA. Anthropic reçoit ce que vous envoyez dans le
-      chat, tel qu’énuméré ci-dessus, uniquement après que vous l’avez
-      autorisé dans l’application. Parmi les fichiers que vous joignez,
+      réponses du chat IA. Uniquement après que vous l’avez autorisé dans
+      l’application, Anthropic reçoit ce que vous envoyez dans le chat, tel
+      qu’énuméré ci-dessus, avec la date et l’heure actuelles, votre fuseau
+      horaire (et la devise de votre région qui en est déduite), la langue
+      de l’application et votre forfait, afin que les réponses tiennent
+      compte de la bonne date, de la bonne langue et des limites de votre
+      forfait. Parmi les fichiers que vous joignez,
       Anthropic reçoit le contenu des images (JPEG, PNG, WebP, GIF), des
       fichiers PDF et des fichiers texte (texte brut, Markdown, CSV, JSON).
       Les fichiers Word, Excel et PowerPoint, ainsi que les images dans
@@ -180,8 +189,7 @@
       fonctionner jusqu’à ce que vous l’autorisiez de nouveau.
     </li>
     <li>
-      <strong>Cloudflare</strong> (stockage R2) conserve les fichiers que
-      vous joignez dans le chat.
+      <strong>Cloudflare</strong> (stockage R2) conserve les fichiers que vous joignez dans le chat. Il peut aussi conserver, dans un espace de stockage distinct, les sauvegardes quotidiennes de la base de données de notre serveur (voir « Sauvegardes du serveur » ci-dessous).
     </li>
     <li>
       <strong>Google Firebase</strong> (Crashlytics et Analytics) reçoit
@@ -190,39 +198,49 @@
       adresse IP.
     </li>
     <li>
-      <strong>AppsFlyer</strong> reçoit un identifiant d’installation et
-      des données d’activité de base de l’application (installations,
+      <strong>AppsFlyer</strong> reçoit un identifiant d’installation, des
+      identifiants de l’appareil (tels que l’identifiant iOS pour le
+      fournisseur, IDFV) et des données d’activité de base de l’application (installations,
       sessions et événements d’achat transmis par RevenueCat), avec votre
       adresse IP et la localisation approximative qui en est déduite, afin
       d’attribuer les installations et de mesurer notre publicité (d’où
       proviennent les installations). AppsFlyer ne reçoit pas l’identifiant
       publicitaire (IDFA / identifiant publicitaire Android) ni aucun de
-      vos contenus, et n’est utilisé que tant que vous autorisez les
-      statistiques.
+      vos contenus : sur iPhone et iPad, il fonctionne en mode strict
+      (Strict mode), qui exclut la collecte de l’identifiant publicitaire,
+      et l’application ne vous demande jamais l’autorisation de vous
+      pister. Le SDK AppsFlyer ne fonctionne que tant que vous autorisez
+      les statistiques. Les rapports d’attribution d’Apple
+      (AdAttributionKit / SKAdNetwork), qui ne permettent d’identifier ni
+      vous ni votre appareil, sont envoyés par iOS à AppsFlyer dans le même
+      but.
     </li>
     <li>
       <strong>RevenueCat</strong>, conjointement avec l’Apple App Store ou
-      Google Play, traite les abonnements. Nous ne voyons jamais vos
-      données de paiement. Tant que vous autorisez les statistiques,
-      RevenueCat reçoit également des identifiants de l’appareil (tels que
-      l’identifiant iOS pour le fournisseur) et votre adresse IP afin
-      de relier les achats aux installations.
+      Google Play, traite les abonnements et reçoit votre adresse IP
+      lorsque l’application le contacte. Nous ne voyons jamais vos données
+      de paiement. Tant que vous autorisez les statistiques, RevenueCat
+      enregistre également avec vos achats des identifiants de l’appareil
+      (tels que l’identifiant iOS pour le fournisseur, IDFV), votre adresse
+      IP et votre identifiant AppsFlyer, afin de relier les achats aux
+      installations.
     </li>
     <li>
       <strong>Apple et Google</strong> confirment votre identité lorsque
       vous utilisez Se connecter avec Apple ou la connexion avec Google.
     </li>
     <li>
-      La <strong>dictée</strong> dans le chat utilise la reconnaissance
-      vocale de votre téléphone. Lorsque le téléphone ne peut pas
-      reconnaître la parole sur l’appareil, l’audio est envoyé à Apple
+      La <strong>dictée</strong> dans le chat et dans le journal utilise la reconnaissance
+      vocale de votre appareil. Lorsque la parole ne peut pas
+      être reconnue sur l’appareil lui-même, l’audio est envoyé à Apple
       (iOS) ou à Google (Android) pour être reconnu selon leurs
       conditions. L’audio ne parvient jamais à notre serveur.
     </li>
     <li>
       <strong>Resend</strong> envoie les codes de vérification et de
       réinitialisation du mot de passe à votre adresse e-mail. Notre
-      hébergeur exploite le serveur.
+      hébergeur exploite notre serveur et sa base de données dans l’Union
+      européenne (Finlande).
     </li>
     <li>
       Les <strong>signalements</strong> de réponses de l’IA sont envoyés
@@ -255,7 +273,7 @@
   <ul>
     <li>
       <strong>Contrat</strong> — pour fournir votre compte, le chat IA,
-      votre formule et vos abonnements, et pour envoyer les codes de
+      votre forfait et vos abonnements, et pour envoyer les codes de
       connexion.
     </li>
     <li>
@@ -268,7 +286,7 @@
     <li>
       <strong>Intérêt légitime</strong> — pour assurer la sécurité du
       service, prévenir les abus et faire respecter les limites des
-      formules (journaux du serveur, limites de requêtes, vérification
+      forfaits (journaux du serveur, limites de requêtes, vérification
       d’un seul compte gratuit par appareil).
     </li>
   </ul>
@@ -278,14 +296,18 @@
     Nous conservons votre compte, vos discussions et vos fichiers jusqu’à
     ce que vous les supprimiez ou que vous supprimiez votre compte. La
     suppression d’une discussion dans l’application la supprime de notre
-    serveur. Les e-mails de signalement sont conservés aussi longtemps que
+    serveur ; les copies figurant dans nos sauvegardes quotidiennes du
+    serveur sont supprimées automatiquement dans un délai de 30&nbsp;jours.
+    Les e-mails de signalement sont conservés aussi longtemps que
     nécessaire pour traiter le signalement, puis supprimés, et pas plus de
     12 mois ; ils ne sont pas supprimés lorsque vous supprimez la
-    discussion ou votre compte. Les journaux de requêtes du serveur sont
-    supprimés automatiquement dans un délai de 90 jours ; les compteurs de
+    discussion ou votre compte. Les journaux de requêtes et d’erreurs du serveur sont supprimés automatiquement dans un délai de 90 jours ; les compteurs de
     limitation des requêtes expirent à la fin de leur fenêtre de temps ;
-    l’enregistrement d’une session de connexion est supprimé après
-    l’expiration ou la fermeture de la session. Les rapports de plantage et
+    l’enregistrement d’une session de connexion est supprimé lors de votre
+    prochaine connexion après l’expiration de la session (ou, si elle a
+    été fermée, lors de la première connexion plus de 7&nbsp;jours après sa
+    fermeture), et au plus tard lorsque
+    vous supprimez votre compte. Les rapports de plantage et
     les statistiques sont conservés par Firebase pendant une durée limitée,
     selon ses propres paramètres de conservation.
   </p>
@@ -294,22 +316,27 @@
   <p>
     Dans l’application, ouvrez Compte → Supprimer le compte. Cette
     opération supprime immédiatement de notre serveur votre compte, toutes
-    vos discussions, vos messages, vos fichiers joints, vos signalements et
-    vos données d’abonnement, ainsi que les données stockées sur cet
-    appareil. Un abonnement actif est géré par Apple ou Google : annulez-le
+    vos discussions, vos messages, vos signalements et vos données
+    d’abonnement, ainsi que les données stockées sur cet appareil. Les
+    fichiers que vous avez joints dans le chat sont supprimés de
+    Cloudflare R2 juste après ; en cas d’échec, la suppression est
+    relancée automatiquement. Un abonnement actif est géré par Apple ou Google : annulez-le
     dans les réglages de votre boutique afin de ne plus être débité.
   </p>
-  <p>Certaines données sont ensuite conservées pendant une durée limitée :</p>
+  <p>Certaines données sont ensuite conservées :</p>
   <ul>
+    <li>
+      <strong>Marqueur de compte supprimé</strong> : nous conservons votre ancien numéro de compte et la date de suppression, sans aucune autre donnée, afin que l’app sur vos autres appareils sache que le compte a été supprimé et efface ses données locales.
+    </li>
     <li>
       <strong>Utilisation de l’IA</strong> : la part du quota d’IA utilisée
       par le compte au cours des 7 derniers jours est conservée pendant
-      7 à 8 jours, puis supprimée automatiquement. Elle est stockée sous un
-      hachage irréversible de votre adresse e-mail vérifiée et de
+      7 à 8 jours, puis supprimée automatiquement. Elle est stockée sous
+      forme pseudonymisée, sous un hachage de votre adresse e-mail vérifiée et de
       l’identifiant de votre compte Apple ou Google (et non l’adresse
       elle-même), avec l’ancien numéro de compte, uniquement afin que la
       suppression puis la recréation d’un compte ne réinitialise pas les
-      limites de la formule (prévention des abus).
+      limites du forfait (prévention des abus).
     </li>
     <li>
       <strong>RevenueCat</strong> : lorsque vous supprimez votre compte,
@@ -338,6 +365,21 @@
     <li>
       <strong>Anthropic</strong> : comme indiqué ci-dessus, dans un délai
       de 30 jours, sauf signalement ou obligation légale.
+    </li>
+    <li>
+      <strong>Sauvegardes du serveur</strong> : la base de données de notre
+      serveur est sauvegardée automatiquement une fois par jour. Chaque
+      copie de sauvegarde est supprimée automatiquement dans un délai de
+      30&nbsp;jours ; d’ici là, les données d’un compte ou d’une discussion
+      supprimés peuvent y figurer (le texte des discussions y reste
+      chiffré). Les sauvegardes ne contiennent aucun fichier joint et
+      servent uniquement à rétablir le service après une panne, jamais à restaurer un compte ou une discussion en particulier. Les copies de sauvegarde sont conservées chez notre hébergeur et peuvent aussi l’être dans Cloudflare R2.
+    </li>
+    <li>
+      <strong>Apple DeviceCheck</strong> : les deux bits qu’Apple stocke
+      pour votre iPhone ou iPad ne sont pas réinitialisés ; l’appareil est
+      donc toujours considéré comme ayant utilisé son compte IA gratuit.
+      Ils ne contiennent aucune donnée personnelle.
     </li>
     <li>
       <strong>Journaux de requêtes du serveur et e-mails de

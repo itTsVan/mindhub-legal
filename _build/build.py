@@ -17,7 +17,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 BUILD = ROOT / '_build'
 SITE = 'https://mymindhub.app'
 LANGS = ['en', 'ru', 'de', 'uk', 'fr', 'es']
-LABELS = {'en': 'EN', 'ru': 'RU', 'de': 'DE', 'uk': 'UK', 'fr': 'FR', 'es': 'ES'}
+LABELS = {'en': 'EN', 'ru': 'RU', 'de': 'DE', 'uk': 'UA', 'fr': 'FR', 'es': 'ES'}
 NAMES = {
     'en': 'English', 'ru': 'Русский', 'de': 'Deutsch',
     'uk': 'Українська', 'fr': 'Français', 'es': 'Español',
@@ -134,6 +134,8 @@ def slug(text: str) -> str:
 def render_legal(doc: str, lang: str, strings: dict) -> str:
     template = (BUILD / 'legal-template.html').read_text()
     body = (BUILD / 'legal' / f'{doc}.{lang}.html').read_text()
+    for d in DOCS:
+        body = body.replace(f'href="/{d}/"', f'href="{doc_path(d, lang)}"')
     en_body = (BUILD / 'legal' / f'{doc}.en.html').read_text()
     en_heads = re.findall(r'<h2>(.*?)</h2>', en_body, re.S)
     heads = re.findall(r'<h2>(.*?)</h2>', body, re.S)

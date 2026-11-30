@@ -1,5 +1,5 @@
   <h1>Datenschutzerklärung von Mind Hub</h1>
-  <p class="muted">Gültig ab 12. November 2026</p>
+  <p class="muted">Gültig ab 12. November 2026 · Zuletzt aktualisiert am 27. November 2026</p>
 
   <p>
     Mind Hub ist eine App für Notizen, Tagebuch, Journal und Projekte mit
@@ -24,12 +24,12 @@
     Zeichnungen, Sprachaufnahmen, dein Profilbild und deine Einstellungen
     werden ausschließlich auf deinem Gerät gespeichert. Wir erhalten sie
     nicht, es sei denn, du sendest sie selbst an den KI-Chat (siehe unten).
-    Termine aus dem Kalender deines Telefons werden auf dem Gerät gelesen, um
+    Termine aus dem Kalender deines Geräts werden auf dem Gerät gelesen, um
     sie neben deinen Notizen anzuzeigen; sie verlassen das Gerät nie.
   </p>
   <p>
     Da wir keine Kopie aufbewahren, können diese Daten nicht wiederhergestellt
-    werden, wenn du die App löschst oder dein Telefon verlierst oder
+    werden, wenn du die App löschst oder dein Gerät verlierst oder
     ersetzt. Nutze Backup in der App, um eine Backup-Datei (.zip) zu
     exportieren, und bewahre sie an einem sicheren Ort auf. Die Backup-Datei
     enthält deine Notizen, Medien und Einstellungen unverschlüsselt; wo
@@ -53,8 +53,10 @@
     <tr>
       <td>
         <strong>Konto</strong>: E-Mail-Adresse, Nickname, Passwort
-        (ausschließlich als Hash gespeichert) oder die Kontokennung aus „Mit
-        Apple anmelden“ bzw. der Anmeldung mit Google
+        (ausschließlich als Hash gespeichert); bei „Mit Apple anmelden“ bzw.
+        der Anmeldung mit Google die Kontokennung von Apple oder Google und
+        die E-Mail-Adresse, die sie uns mitteilen, falls vorhanden (bei Apple
+        möglicherweise eine private Weiterleitungsadresse)
       </td>
       <td>
         Um dein Konto zu erstellen, dich anzumelden, Bestätigungscodes und
@@ -65,7 +67,8 @@
     <tr>
       <td>
         <strong>KI-Chat</strong>: deine Nachrichten, die Notizen, Projekte und
-        Tabellen, die du anhängst, die Tagebuch-, Journal- oder
+        Tabellen, die du anhängst oder die der Chat finden und lesen darf, die
+        Tagebuch-, Journal- oder
         Kalendereinträge, die der Chat lesen darf, sowie die Bilder (JPEG,
         PNG, WebP, GIF) und Dokumente (PDF, Text, Markdown, CSV, JSON, Word,
         Excel, PowerPoint), die du anhängst. Der Chat nimmt keine Audio- oder
@@ -117,8 +120,9 @@
     <tr>
       <td>
         <strong>Analysedaten</strong>: welche Funktionen genutzt werden, als
-        Zählwerte und Kennungen, zusammen mit einer Kennung der App-Instanz,
-        sowie dein ungefährer Standort (Land, Region oder Stadt), den Firebase
+        Zählwerte und Kennungen, zusammen mit einer Kennung der App-Instanz
+        und Gerätekennungen (etwa der iOS-Kennung „Identifier for Vendor“,
+        IDFV), sowie dein ungefährer Standort (Land, Region oder Stadt), den Firebase
         und AppsFlyer aus deiner IP-Adresse ableiten
       </td>
       <td>
@@ -131,10 +135,10 @@
     </tr>
     <tr>
       <td>
-        <strong>Sicherheit</strong>: deine IP-Adresse und der User-Agent der
-        App (App- und Systemversion) in den Anfrageprotokollen und
-        Anmeldesitzungen unseres Servers; auf iPhone oder iPad ein
-        DeviceCheck-Token von Apple
+        <strong>Sicherheit</strong>: deine IP-Adresse in den
+        Anfrageprotokollen und Zählern für Anfragelimits unseres Servers; der
+        User-Agent der App (App- und Systemversion) in den Anfrageprotokollen
+        und in den Datensätzen der Anmeldesitzungen; auf iPhone oder iPad ein DeviceCheck-Token von Apple. Die Fehlerprotokolle unseres Servers können außerdem einen kurzen Ausschnitt einer KI-Antwort oder die Dateinamen eines Code-Projekts enthalten; sie dienen nur dazu, Fehler zu finden und zu beheben
       </td>
       <td>
         Um den Dienst sicher zu halten, wiederholte Anfragen und Missbrauch zu
@@ -158,9 +162,12 @@
   <ul>
     <li>
       <strong>Anthropic</strong> betreibt das Modell Claude, das die
-      Antworten des KI-Chats verfasst. Anthropic erhält, was du im Chat
-      sendest, wie oben aufgeführt, und zwar erst, nachdem du dies in der App
-      erlaubt hast. Von den Dateien, die du anhängst, erhält Anthropic den
+      Antworten des KI-Chats verfasst. Erst nachdem du dies in der App
+      erlaubt hast, erhält Anthropic, was du im Chat sendest, wie oben
+      aufgeführt, zusammen mit dem aktuellen Datum und der Uhrzeit, deiner
+      Zeitzone (und der daraus abgeleiteten Währung deiner Region), der
+      App-Sprache und deinem Tarif, damit die Antworten das richtige Datum,
+      die richtige Sprache und die Limits deines Tarifs berücksichtigen. Von den Dateien, die du anhängst, erhält Anthropic den
       Inhalt von Bildern (JPEG, PNG, WebP, GIF), PDF- und Textdateien
       (Klartext, Markdown, CSV, JSON). Word-, Excel- und PowerPoint-Dateien
       sowie Bilder in anderen Formaten werden nicht an das Modell gesendet:
@@ -174,8 +181,7 @@
       es wieder erlaubst.
     </li>
     <li>
-      <strong>Cloudflare</strong> (R2-Speicher) speichert die Dateien, die du
-      im Chat anhängst.
+      <strong>Cloudflare</strong> (R2-Speicher) speichert die Dateien, die du im Chat anhängst. In einem separaten Speicher-Bucket können dort außerdem die täglichen Backups unserer Server-Datenbank liegen (siehe „Server-Backups“ unten).
     </li>
     <li>
       <strong>Google Firebase</strong> (Crashlytics und Analytics) erhält
@@ -183,29 +189,37 @@
       deinen ungefähren Standort aus deiner IP-Adresse ab.
     </li>
     <li>
-      <strong>AppsFlyer</strong> erhält eine Installationskennung und
-      grundlegende App-Aktivitäten (Installationen, Sitzungen und von
+      <strong>AppsFlyer</strong> erhält eine Installationskennung,
+      Gerätekennungen (etwa die iOS-Kennung „Identifier for Vendor“, IDFV)
+      und grundlegende App-Aktivitäten (Installationen, Sitzungen und von
       RevenueCat weitergeleitete Kaufereignisse) zusammen mit deiner
       IP-Adresse und dem daraus abgeleiteten ungefähren Standort, um
       Installationen zuzuordnen und unsere Werbung zu messen (woher
       Installationen kommen). AppsFlyer erhält weder
-      die Werbekennung (IDFA / Android-Werbe-ID) noch deine Inhalte und wird
-      nur genutzt, solange du Analysen erlaubst.
+      die Werbekennung (IDFA / Android-Werbe-ID) noch deine Inhalte: Auf
+      iPhone und iPad läuft es im Strict Mode, in dem keine Werbekennung
+      erfasst wird, und die App fragt dich nie um Erlaubnis für Tracking.
+      Das AppsFlyer-SDK läuft nur, solange du Analysen erlaubst. Apples
+      eigene Attributionsberichte (AdAttributionKit / SKAdNetwork), die
+      weder dich noch dein Gerät identifizieren, sendet iOS zum selben Zweck
+      an AppsFlyer.
     </li>
     <li>
       <strong>RevenueCat</strong> verarbeitet zusammen mit dem Apple App Store
-      oder Google Play die Abos. Wir sehen deine Zahlungsdaten nie. Solange
-      du Analysen erlaubst, erhält RevenueCat außerdem Gerätekennungen (etwa
-      die iOS-Kennung „Identifier for Vendor“) und deine IP-Adresse, um Käufe
-      Installationen zuzuordnen.
+      oder Google Play die Abos und erhält deine IP-Adresse, wenn die App
+      RevenueCat kontaktiert. Wir sehen deine Zahlungsdaten nie. Solange du
+      Analysen erlaubst, speichert RevenueCat zu deinen Käufen außerdem
+      Gerätekennungen (etwa die iOS-Kennung „Identifier for Vendor“, IDFV),
+      deine IP-Adresse und deine AppsFlyer-Kennung, um Käufe Installationen
+      zuzuordnen.
     </li>
     <li>
       <strong>Apple und Google</strong> bestätigen deine Identität, wenn du
       „Mit Apple anmelden“ oder die Anmeldung mit Google nutzt.
     </li>
     <li>
-      Die <strong>Diktierfunktion</strong> im Chat nutzt die Spracherkennung
-      deines Telefons. Wenn das Telefon Sprache nicht auf dem Gerät erkennen
+      Die <strong>Diktierfunktion</strong> im Chat und im Journal nutzt die Spracherkennung
+      deines Geräts. Wenn Sprache nicht auf dem Gerät selbst erkannt werden
       kann, wird die Audioaufnahme zur Erkennung an Apple (iOS) oder Google
       (Android) gesendet, nach deren Bedingungen. Die Audioaufnahme erreicht
       unseren Server nie.
@@ -213,7 +227,8 @@
     <li>
       <strong>Resend</strong> sendet Bestätigungscodes und Codes zum
       Zurücksetzen des Passworts an deine E-Mail-Adresse. Unser
-      Hosting-Anbieter betreibt den Server.
+      Hosting-Anbieter betreibt unseren Server und seine Datenbank in der
+      Europäischen Union (Finnland).
     </li>
     <li>
       <strong>Meldungen</strong> zu KI-Antworten werden per E-Mail gesendet:
@@ -265,14 +280,17 @@
   <p>
     Wir speichern dein Konto, deine Chats und Dateien, bis du sie oder dein
     Konto löschst. Wenn du einen Chat in der App löschst, wird er von unserem
-    Server entfernt. Meldungs-E-Mails werden so lange aufbewahrt, wie es für
+    Server entfernt; Kopien in unseren täglichen Server-Backups werden
+    innerhalb von 30&nbsp;Tagen automatisch gelöscht. Meldungs-E-Mails werden so lange aufbewahrt, wie es für
     die Bearbeitung der Meldung erforderlich ist, und danach gelöscht,
     höchstens jedoch 12 Monate; sie werden nicht gelöscht, wenn du den Chat
     oder dein Konto löschst.
-    Anfrageprotokolle des Servers werden innerhalb von 90 Tagen automatisch
-    gelöscht; Zähler für Anfragelimits verfallen innerhalb ihres
-    Zeitfensters; der Datensatz einer Anmeldesitzung wird entfernt, nachdem
-    die Sitzung abgelaufen ist oder beendet wurde. Absturzberichte und
+    Anfrage- und Fehlerprotokolle des Servers werden innerhalb von 90 Tagen automatisch gelöscht; Zähler für Anfragelimits verfallen innerhalb ihres
+    Zeitfensters; der Datensatz einer Anmeldesitzung wird bei deiner
+    ersten Anmeldung nach Ablauf der Sitzung gelöscht (oder, wenn sie
+    beendet wurde, bei der ersten Anmeldung mehr als 7&nbsp;Tage danach),
+    spätestens aber,
+    wenn du dein Konto löschst. Absturzberichte und
     Analysedaten werden von Firebase für einen begrenzten Zeitraum nach
     dessen eigenen Aufbewahrungseinstellungen gespeichert.
   </p>
@@ -280,19 +298,24 @@
   <h2>Löschen deines Kontos</h2>
   <p>
     Öffne in der App Konto → Konto löschen. Dadurch werden dein Konto, alle
-    Chats, Nachrichten, angehängten Dateien, Meldungen und Abodatensätze
-    sofort von unserem Server gelöscht, ebenso die auf diesem Gerät
-    gespeicherten Daten. Ein aktives Abo wird von Apple oder Google
+    Chats, Nachrichten, Meldungen und Abodatensätze sofort von unserem
+    Server gelöscht, ebenso die auf diesem Gerät gespeicherten Daten. Die
+    Dateien, die du im Chat angehängt hast, werden direkt danach aus
+    Cloudflare R2 gelöscht; schlägt das fehl, wird die Löschung automatisch
+    wiederholt. Ein aktives Abo wird von Apple oder Google
     verwaltet – kündige es in den Einstellungen deines Stores, damit dir nicht
     erneut etwas berechnet wird.
   </p>
-  <p>Einige Daten werden danach für begrenzte Zeit aufbewahrt:</p>
+  <p>Einige Daten werden danach aufbewahrt:</p>
   <ul>
+    <li>
+      <strong>Löschvermerk</strong>: Wir speichern Ihre frühere Kontonummer und den Zeitpunkt der Löschung, ohne weitere Daten, damit die App auf Ihren anderen Geräten erkennt, dass das Konto gelöscht wurde, und ihre lokalen Daten löscht.
+    </li>
     <li>
       <strong>KI-Nutzung</strong>: wie viel des KI-Kontingents das Konto in
       den letzten 7 Tagen verbraucht hat, wird 7–8 Tage lang aufbewahrt und
-      dann automatisch gelöscht. Diese Angabe wird unter einem
-      Einweg-Hashwert deiner bestätigten E-Mail-Adresse und deiner Kontokennung
+      dann automatisch gelöscht. Diese Angabe wird pseudonymisiert, unter
+      einem Hashwert deiner bestätigten E-Mail-Adresse und deiner Kontokennung
       bei Apple oder Google (nicht unter der Adresse selbst) zusammen mit der
       früheren Kontonummer gespeichert, und zwar nur, damit das Löschen und
       erneute Erstellen eines Kontos die Tariflimits nicht zurücksetzt
@@ -308,10 +331,10 @@
       <strong>„Mit Apple anmelden“</strong>: Wenn du ein Konto, das „Mit Apple
       anmelden“ verwendet, in der App auf einem iPhone oder iPad löschst und
       dies bei Apple bestätigst, bitten wir Apple, den Zugriff der App auf
-      deine Apple ID zu widerrufen. Wenn du es auf andere Weise löschst (zum
+      deinen Apple Account zu widerrufen. Wenn du es auf andere Weise löschst (zum
       Beispiel mit einem per E-Mail gesendeten Code unter Android), wird der
       Zugriff nicht automatisch widerrufen: Entferne Mind Hub selbst in den
-      Einstellungen deiner Apple ID („Mit Apple anmelden“).
+      Einstellungen deines Apple Accounts („Mit Apple anmelden“).
     </li>
     <li>
       <strong>Google Firebase (Analytics, Crashlytics) und AppsFlyer</strong>:
@@ -324,6 +347,20 @@
       <strong>Anthropic</strong>: wie oben beschrieben innerhalb von 30
       Tagen, sofern die Daten nicht markiert wurden oder das Gesetz eine
       längere Aufbewahrung verlangt.
+    </li>
+    <li>
+      <strong>Server-Backups</strong>: Unsere Server-Datenbank wird einmal
+      täglich automatisch gesichert. Jede Sicherungskopie wird innerhalb von
+      30&nbsp;Tagen automatisch gelöscht; bis dahin können Daten eines
+      gelöschten Kontos oder Chats darin enthalten sein (der Chattext bleibt
+      darin verschlüsselt). Backups enthalten keine angehängten Dateien und
+      dienen nur dazu, den Dienst nach einem Ausfall wiederherzustellen – nie, um einzelne Konten oder Chats wiederherzustellen. Die Sicherungskopien werden bei unserem Hosting-Anbieter und gegebenenfalls zusätzlich in Cloudflare R2 gespeichert.
+    </li>
+    <li>
+      <strong>Apple DeviceCheck</strong>: Die zwei Bits, die Apple für dein
+      iPhone oder iPad speichert, werden nicht zurückgesetzt; das Gerät gilt
+      daher weiterhin als eines, das sein kostenloses KI-Konto bereits genutzt
+      hat. Sie enthalten keine personenbezogenen Daten.
     </li>
     <li>
       <strong>Anfrageprotokolle des Servers und Meldungs-E-Mails</strong>:

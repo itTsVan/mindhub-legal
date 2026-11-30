@@ -1,5 +1,5 @@
   <h1>Política de privacidad de Mind Hub</h1>
-  <p class="muted">Vigente desde el 12 de noviembre de 2026</p>
+  <p class="muted">Vigente desde el 12 de noviembre de 2026 · Última actualización: 27 de noviembre de 2026</p>
 
   <p>
     Mind Hub es una app de notas, diario, bitácora y proyectos con un chat
@@ -22,13 +22,13 @@
     Tus notas, páginas del diario, bitácora, proyectos, tablas, dibujos,
     grabaciones de voz, foto de perfil y ajustes se almacenan únicamente en
     tu dispositivo. No los recibimos a menos que tú mismo los envíes al chat
-    con IA (ver más abajo). Los eventos del calendario de tu teléfono se
+    con IA (ver más abajo). Los eventos del calendario de tu dispositivo se
     leen en el dispositivo para mostrarlos junto a tus notas; nunca salen
     del dispositivo.
   </p>
   <p>
     Como no conservamos ninguna copia, estos datos no se pueden recuperar
-    si eliminas la app o si pierdes o cambias de teléfono. Usa Copia de
+    si eliminas la app o si pierdes o cambias de dispositivo. Usa Copia de
     seguridad en la app para exportar un archivo de copia de seguridad
     (.zip) y guárdalo en un lugar seguro. El archivo de copia de seguridad
     contiene tus notas, archivos multimedia y ajustes sin cifrar; el lugar
@@ -52,8 +52,10 @@
     <tr>
       <td>
         <strong>Cuenta</strong>: dirección de correo electrónico, apodo,
-        contraseña (almacenada solo como hash) o el identificador de cuenta
-        de Iniciar sesión con Apple o de Google
+        contraseña (almacenada solo como hash); con Iniciar sesión con Apple
+        o con Google, el identificador de tu cuenta de Apple o Google y la
+        dirección de correo electrónico que nos compartan, si la hay (con
+        Apple, posiblemente una dirección privada de reenvío)
       </td>
       <td>
         Para crear tu cuenta, iniciar tu sesión, enviar códigos de
@@ -64,7 +66,8 @@
     <tr>
       <td>
         <strong>Chat con IA</strong>: tus mensajes, las notas, proyectos y
-        tablas que adjuntes, las entradas del diario, la bitácora o el
+        tablas que adjuntes o que permitas al chat buscar y leer, las
+        entradas del diario, la bitácora o el
         calendario que permitas leer al chat, y las imágenes (JPEG, PNG,
         WebP, GIF) y documentos (PDF, texto, Markdown, CSV, JSON, Word,
         Excel, PowerPoint) que adjuntes. El chat no admite archivos de audio
@@ -116,7 +119,8 @@
       <td>
         <strong>Analíticas</strong>: qué funciones se usan, en forma de
         recuentos e identificadores, junto con un identificador de instancia
-        de la app, y tu ubicación aproximada (país, región o ciudad), que
+        de la app, identificadores del dispositivo (como el identificador de
+        proveedor de iOS, IDFV) y tu ubicación aproximada (país, región o ciudad), que
         Firebase y AppsFlyer deducen de tu dirección IP
       </td>
       <td>
@@ -129,10 +133,11 @@
     </tr>
     <tr>
       <td>
-        <strong>Seguridad</strong>: tu dirección IP y el User-Agent de la app
-        (versión de la app y del sistema) en los registros de solicitudes de
-        nuestro servidor y en las sesiones iniciadas; en iPhone o iPad, un
-        token de Apple DeviceCheck
+        <strong>Seguridad</strong>: tu dirección IP en los registros de
+        solicitudes y en los contadores de límites de solicitudes de nuestro
+        servidor; el User-Agent de la app (versión de la app y del sistema)
+        en los registros de solicitudes y en los registros de las sesiones
+        iniciadas; en iPhone o iPad, un token de Apple DeviceCheck. Los registros de errores de nuestro servidor también pueden contener un fragmento breve de una respuesta de la IA o los nombres de archivos de un proyecto de código; solo se usan para encontrar y corregir errores
       </td>
       <td>
         Para mantener la seguridad del servicio, limitar las solicitudes
@@ -156,8 +161,12 @@
   <ul>
     <li>
       <strong>Anthropic</strong> opera el modelo Claude, que redacta las
-      respuestas del chat con IA. Recibe lo que envías en el chat, según se
-      detalla arriba, solo después de que lo permitas en la app. De los
+      respuestas del chat con IA. Solo después de que lo permitas en la app,
+      recibe lo que envías en el chat, según se detalla arriba, junto con
+      la fecha y la hora actuales, tu zona horaria (y la moneda de tu región
+      deducida de ella), el idioma de la app y tu plan, para que las
+      respuestas usen la fecha, el idioma y los límites del plan
+      correctos. De los
       archivos que adjuntes, recibe el contenido de las imágenes (JPEG, PNG,
       WebP, GIF) y de los archivos PDF y de texto (texto sin formato,
       Markdown, CSV, JSON). Los archivos de Word, Excel y PowerPoint, así
@@ -171,8 +180,7 @@
       chat deja de funcionar hasta que vuelvas a permitirlo.
     </li>
     <li>
-      <strong>Cloudflare</strong> (almacenamiento R2) guarda los archivos que
-      adjuntas en el chat.
+      <strong>Cloudflare</strong> (almacenamiento R2) guarda los archivos que adjuntas en el chat. También puede guardar, en un espacio de almacenamiento aparte, las copias de seguridad diarias de la base de datos de nuestro servidor (consulta «Copias de seguridad del servidor» más abajo).
     </li>
     <li>
       <strong>Google Firebase</strong> (Crashlytics y Analytics) recibe los
@@ -180,30 +188,37 @@
       deduce tu ubicación aproximada de tu dirección IP.
     </li>
     <li>
-      <strong>AppsFlyer</strong> recibe un identificador de instalación y la
-      actividad básica de la app (instalaciones, sesiones y eventos de
+      <strong>AppsFlyer</strong> recibe un identificador de instalación,
+      identificadores del dispositivo (como el identificador de proveedor
+      de iOS, IDFV) y la actividad básica de la app (instalaciones, sesiones y eventos de
       compra reenviados por RevenueCat), junto con tu dirección IP y la
       ubicación aproximada deducida de ella, para atribuir instalaciones y
       medir nuestra publicidad (de dónde proceden las instalaciones). No
       recibe el identificador de publicidad (IDFA / ID de publicidad de
-      Android) ni ninguno de tus contenidos, y solo se usa mientras permitas
-      las analíticas.
+      Android) ni ninguno de tus contenidos: en iPhone y iPad funciona en
+      modo estricto (Strict mode), que excluye la recopilación del
+      identificador de publicidad, y la app nunca te pide permiso para
+      rastrearte. El SDK de AppsFlyer solo funciona mientras permitas las
+      analíticas. Los informes de atribución propios de Apple
+      (AdAttributionKit / SKAdNetwork), que no te identifican ni a ti ni a
+      tu dispositivo, los envía iOS a AppsFlyer con el mismo fin.
     </li>
     <li>
       <strong>RevenueCat</strong>, junto con Apple App Store o Google
-      Play, gestiona las suscripciones. Nunca vemos tus datos de pago.
-      Mientras permitas las analíticas, RevenueCat también recibe
-      identificadores del dispositivo (como el identificador de proveedor
-      de iOS) y tu dirección IP para vincular las compras con las
-      instalaciones.
+      Play, gestiona las suscripciones y recibe tu dirección IP cuando la
+      app se comunica con él. Nunca vemos tus datos de pago. Mientras
+      permitas las analíticas, RevenueCat también guarda junto con tus
+      compras identificadores del dispositivo (como el identificador de
+      proveedor de iOS, IDFV), tu dirección IP y tu identificador de
+      AppsFlyer para vincular las compras con las instalaciones.
     </li>
     <li>
       <strong>Apple y Google</strong> confirman tu identidad cuando usas
       Iniciar sesión con Apple o Google.
     </li>
     <li>
-      El <strong>dictado</strong> del chat usa el reconocimiento de voz de
-      tu teléfono. Cuando el teléfono no puede reconocer la voz en el
+      El <strong>dictado</strong> del chat y de la bitácora usa el reconocimiento de voz de
+      tu dispositivo. Cuando la voz no se puede reconocer en el propio
       dispositivo, el audio se envía a Apple (iOS) o a Google (Android) para
       su reconocimiento conforme a sus términos. El audio nunca llega a
       nuestro servidor.
@@ -211,7 +226,8 @@
     <li>
       <strong>Resend</strong> envía los códigos de verificación y de
       restablecimiento de contraseña a tu dirección de correo electrónico.
-      Nuestro proveedor de alojamiento opera el servidor.
+      Nuestro proveedor de alojamiento opera nuestro servidor y su base de
+      datos en la Unión Europea (Finlandia).
     </li>
     <li>
       Las <strong>denuncias</strong> de respuestas de la IA se envían por
@@ -262,13 +278,16 @@
   <p>
     Conservamos tu cuenta, tus chats y tus archivos hasta que los elimines
     o elimines tu cuenta. Eliminar un chat en la app lo borra de nuestro
-    servidor. Los correos de denuncia se conservan durante el tiempo
+    servidor; las copias en nuestras copias de seguridad diarias del
+    servidor se eliminan automáticamente en un plazo de 30&nbsp;días. Los
+    correos de denuncia se conservan durante el tiempo
     necesario para tramitar la denuncia y después se eliminan, y nunca más
     de 12 meses; no se eliminan cuando eliminas el chat o tu cuenta. Los
-    registros de solicitudes del servidor se eliminan automáticamente en
-    un plazo de 90 días; los contadores de límites de solicitudes caducan
+    registros de solicitudes y de errores del servidor se eliminan automáticamente en un plazo de 90 días; los contadores de límites de solicitudes caducan
     dentro de su intervalo de tiempo; el registro de una sesión iniciada
-    se elimina cuando la sesión caduca o se cierra. Firebase conserva los
+    se elimina la próxima vez que inicies sesión después de que la sesión
+    caduque (o, si se cerró, la primera vez que inicies sesión pasados más de
+    7&nbsp;días desde el cierre), y a más tardar cuando elimines tu cuenta. Firebase conserva los
     informes de errores y las analíticas durante un periodo limitado,
     conforme a su propia configuración de conservación.
   </p>
@@ -276,19 +295,23 @@
   <h2>Eliminar tu cuenta</h2>
   <p>
     En la app, abre Cuenta → Eliminar cuenta. Esto elimina de inmediato tu
-    cuenta, todos los chats, mensajes, archivos adjuntos, denuncias y
-    registros de suscripción de nuestro servidor, así como los datos
-    almacenados en ese dispositivo. Las suscripciones activas las gestiona
+    cuenta, todos los chats, mensajes, denuncias y registros de suscripción
+    de nuestro servidor, así como los datos almacenados en ese dispositivo.
+    Los archivos que adjuntaste en el chat se eliminan de Cloudflare R2
+    justo después; si falla, la eliminación se reintenta automáticamente. Las suscripciones activas las gestiona
     Apple o Google: cancélalas en los ajustes de tu tienda para que no se
     te vuelva a cobrar.
   </p>
-  <p>Algunos datos se conservan durante un tiempo limitado después:</p>
+  <p>Algunos datos se conservan después:</p>
   <ul>
+    <li>
+      <strong>Marca de cuenta eliminada</strong>: conservamos tu antiguo número de cuenta y la fecha de eliminación, sin ningún otro dato, para que la app en tus otros dispositivos sepa que la cuenta se eliminó y borre sus datos locales.
+    </li>
     <li>
       <strong>Uso de la IA</strong>: cuánto usó la cuenta de su asignación
       de IA en los últimos 7 días se conserva durante 7–8 días y después se
-      elimina automáticamente. Se almacena vinculado a un hash
-      unidireccional de tu dirección de correo electrónico verificada y del
+      elimina automáticamente. Se almacena de forma seudonimizada, vinculado
+      a un hash de tu dirección de correo electrónico verificada y del
       identificador de tu cuenta de Apple o Google (no la dirección en sí),
       junto con el número de la cuenta anterior, únicamente para que
       eliminar y volver a crear una cuenta no restablezca los límites del
@@ -319,6 +342,21 @@
     <li>
       <strong>Anthropic</strong>: como se describe arriba, en un plazo de 30
       días, salvo que se marquen o la ley lo exija.
+    </li>
+    <li>
+      <strong>Copias de seguridad del servidor</strong>: la base de datos de
+      nuestro servidor se copia automáticamente una vez al día. Cada copia
+      se elimina automáticamente en un plazo de 30&nbsp;días, por lo que
+      hasta entonces pueden quedar en ellas datos de una cuenta o un chat
+      eliminados (el texto de los chats sigue cifrado en ellas). Las copias
+      no incluyen archivos adjuntos y solo se usan para restablecer el
+      servicio tras un fallo, nunca para restaurar cuentas o chats concretos. Las copias de seguridad se guardan en nuestro proveedor de alojamiento y también pueden guardarse en Cloudflare R2.
+    </li>
+    <li>
+      <strong>Apple DeviceCheck</strong>: los dos bits que Apple almacena
+      para tu iPhone o iPad no se restablecen, por lo que el dispositivo
+      sigue contando como uno que ya usó su cuenta gratuita de IA. No
+      contienen datos personales.
     </li>
     <li>
       <strong>Registros de solicitudes del servidor y correos de denuncia</strong>:

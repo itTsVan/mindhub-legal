@@ -130,12 +130,12 @@
           <a class="text" href="/privacy/" aria-current="page">Privacy Policy</a>
           <a class="text" href="/terms/">Terms of Use</a>
           <a class="button" href="/#support">Get help</a>
-          <div class="lang"><a href="/privacy/" hreflang="en" lang="en" data-lang="en" title="English" aria-current="true">EN</a><a href="/ru/privacy/" hreflang="ru" lang="ru" data-lang="ru" title="Русский">RU</a><a href="/de/privacy/" hreflang="de" lang="de" data-lang="de" title="Deutsch">DE</a><a href="/uk/privacy/" hreflang="uk" lang="uk" data-lang="uk" title="Українська">UK</a><a href="/fr/privacy/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a><a href="/es/privacy/" hreflang="es" lang="es" data-lang="es" title="Español">ES</a></div>
+          <div class="lang"><a href="/privacy/" hreflang="en" lang="en" data-lang="en" title="English" aria-current="true">EN</a><a href="/ru/privacy/" hreflang="ru" lang="ru" data-lang="ru" title="Русский">RU</a><a href="/de/privacy/" hreflang="de" lang="de" data-lang="de" title="Deutsch">DE</a><a href="/uk/privacy/" hreflang="uk" lang="uk" data-lang="uk" title="Українська">UA</a><a href="/fr/privacy/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a><a href="/es/privacy/" hreflang="es" lang="es" data-lang="es" title="Español">ES</a></div>
         </div>
       </nav>
       <main class="prose">
         <h1>Mind Hub Privacy Policy</h1>
-        <p class="muted">Effective 12 November 2026</p>
+        <p class="muted">Effective 12 November 2026 · Last updated 27 November 2026</p>
         <details class="toc" open><summary>Contents</summary><ol><li><a href="#who-is-responsible">Who is responsible</a></li><li><a href="#what-stays-on-your-device">What stays on your device</a></li><li><a href="#what-we-collect">What we collect</a></li><li><a href="#who-else-receives-your-data">Who else receives your data</a></li><li><a href="#legal-basis">Legal basis</a></li><li><a href="#how-long-we-keep-it">How long we keep it</a></li><li><a href="#deleting-your-account">Deleting your account</a></li><li><a href="#your-rights">Your rights</a></li><li><a href="#children">Children</a></li><li><a href="#changes">Changes</a></li></ol></details>
 
         <p>
@@ -158,12 +158,12 @@
           Your notes, diary pages, journal, projects, tables, drawings, voice
           recordings, profile picture and settings are stored only on your device.
           We do not receive them unless you send them to the AI chat yourself (see
-          below). Events from your phone calendar are read on the device to show
+          below). Events from your device’s calendar are read on the device to show
           them beside your notes; they never leave the device.
         </p>
         <p>
           Because we do not keep a copy, this data cannot be recovered if you
-          delete the app or lose or replace your phone. Use Backup in the app to
+          delete the app or lose or replace your device. Use Backup in the app to
           export a backup file (.zip) and keep it somewhere safe. The backup file
           contains your notes, media and settings unencrypted; wherever you save
           it (Files, iCloud Drive, a computer, email) is under your control, not
@@ -185,8 +185,9 @@
           <tr>
             <td>
               <strong>Account</strong>: email address, nickname, password (stored
-              only as a hash), or the account identifier from Sign in with Apple
-              or Google
+              only as a hash); with Sign in with Apple or Google, the account
+              identifier from Apple or Google and the email address they share
+              with us, if any (with Apple, possibly a private relay address)
             </td>
             <td>
               To create your account, sign you in, send verification and password
@@ -196,8 +197,8 @@
           <tr>
             <td>
               <strong>AI chat</strong>: your messages, the notes, projects and
-              tables you attach, the diary, journal or calendar entries you allow
-              the chat to read, and the images (JPEG, PNG, WebP, GIF) and
+              tables you attach or allow the chat to find and read, the diary,
+              journal or calendar entries you allow the chat to read, and the images (JPEG, PNG, WebP, GIF) and
               documents (PDF, text, Markdown, CSV, JSON, Word, Excel, PowerPoint)
               you attach. The chat does not accept audio or video files.
             </td>
@@ -244,7 +245,8 @@
           <tr>
             <td>
               <strong>Analytics</strong>: which features are used, as counts and
-              identifiers, together with an app instance identifier, and your
+              identifiers, together with an app instance identifier, device
+              identifiers (such as the iOS identifier for vendor, IDFV), and your
               approximate location (country, region or city), which Firebase and
               AppsFlyer derive from your IP address
             </td>
@@ -258,9 +260,9 @@
           </tr>
           <tr>
             <td>
-              <strong>Security</strong>: your IP address and the app’s User-Agent
-              (app and system version) in our server’s request logs and sign-in
-              sessions; on iPhone or iPad, an Apple DeviceCheck token
+              <strong>Security</strong>: your IP address in our server’s request
+              logs and request-limit counters; the app’s User-Agent (app and
+              system version) in request logs and sign-in session records; on iPhone or iPad, an Apple DeviceCheck token. Our server’s error logs may also contain a short fragment of an AI reply or the names of files in a code project; they are used only to find and fix errors
             </td>
             <td>
               To keep the service secure, limit repeated requests and abuse,
@@ -282,8 +284,11 @@
         <ul>
           <li>
             <strong>Anthropic</strong> runs the Claude model that writes the AI
-            chat’s replies. It receives what you send in the chat, as listed
-            above, only after you allow it in the app. Of the files you attach,
+            chat’s replies. Only after you allow it in the app, it receives what
+            you send in the chat, as listed above, together with the current date
+            and time, your time zone (and the currency of your region derived
+            from it), the app language and your plan, so that replies use the
+            right dates, language and plan limits. Of the files you attach,
             it receives the content of images (JPEG, PNG, WebP, GIF), PDF and
             text files (plain text, Markdown, CSV, JSON). Word, Excel and
             PowerPoint files, and images in other formats, are not sent to the
@@ -295,8 +300,7 @@
             chat stops working until you allow it again.
           </li>
           <li>
-            <strong>Cloudflare</strong> (R2 storage) keeps the files you attach in
-            the chat.
+            <strong>Cloudflare</strong> (R2 storage) keeps the files you attach in the chat. It may also keep the daily backups of our server database in a separate storage bucket (see “Server backups” below).
           </li>
           <li>
             <strong>Google Firebase</strong> (Crashlytics and Analytics) receives
@@ -304,34 +308,42 @@
             your approximate location from your IP address.
           </li>
           <li>
-            <strong>AppsFlyer</strong> receives an install identifier and basic
+            <strong>AppsFlyer</strong> receives an install identifier, device
+            identifiers (such as the iOS identifier for vendor, IDFV) and basic
             app activity (installs, sessions, and purchase events forwarded by
             RevenueCat), with your IP address and the approximate location
             derived from it, to attribute installs and measure our advertising
             (where installs come from). It does not receive
             the advertising identifier (IDFA / Android advertising ID) or any of
-            your content, and is used only while you allow analytics.
+            your content: on iPhone and iPad it runs in Strict mode, which leaves
+            out advertising-identifier collection, and the app never asks for
+            permission to track you. The AppsFlyer SDK runs only while you allow
+            analytics. Apple’s own attribution reports (AdAttributionKit /
+            SKAdNetwork), which do not identify you or your device, are sent by
+            iOS to AppsFlyer for the same purpose.
           </li>
           <li>
             <strong>RevenueCat</strong>, together with Apple App Store or Google
-            Play, processes subscriptions. We never see your payment details.
-            While you allow analytics, RevenueCat also receives device
-            identifiers (such as the iOS identifier for vendor) and your IP
-            address to link purchases to installs.
+            Play, processes subscriptions and receives your IP address when the
+            app contacts it. We never see your payment details. While you allow
+            analytics, RevenueCat also stores device identifiers (such as the iOS
+            identifier for vendor, IDFV), your IP address and your AppsFlyer
+            identifier with your purchases, to link purchases to installs.
           </li>
           <li>
             <strong>Apple and Google</strong> confirm your identity when you use
             Sign in with Apple or Google.
           </li>
           <li>
-            <strong>Dictation</strong> in the chat uses the speech recognition of
-            your phone. When the phone cannot recognise speech on the device, the
+            <strong>Dictation</strong> in the chat and in the journal uses the speech recognition of
+            your device. When speech cannot be recognised on the device itself, the
             audio is sent to Apple (iOS) or Google (Android) for recognition under
             their terms. The audio never reaches our server.
           </li>
           <li>
             <strong>Resend</strong> sends verification and password reset codes to your
-            email address. Our hosting provider runs the server.
+            email address. Our hosting provider runs our server and its database
+            in the European Union (Finland).
           </li>
           <li>
             <strong>Reports</strong> of AI replies are sent by email: Resend
@@ -377,13 +389,16 @@
         <h2 id="how-long-we-keep-it">How long we keep it</h2>
         <p>
           We keep your account, chats and files until you delete them or your
-          account. Deleting a chat in the app removes it from our server. Report
+          account. Deleting a chat in the app removes it from our server; copies
+          in our daily server backups are deleted automatically within 30 days.
+          Report
           emails are kept for as long as needed to handle the report and then
           deleted, and no longer than 12 months; they are not deleted when you
-          delete the chat or your account. Server
-          request logs are deleted automatically within 90 days; request-limit
+          delete the chat or your account. Server request and error logs are deleted automatically within 90 days; request-limit
           counters expire within their time window; a sign-in session’s record
-          is removed after the session expires or is ended. Crash
+          is deleted the next time you sign in after the session has expired
+          (or, if it was ended, the first time you sign in more than 7 days after it ended), and at the latest when
+          you delete your account. Crash
           reports and analytics are kept by Firebase for a limited period under
           its own retention settings.
         </p>
@@ -391,18 +406,22 @@
         <h2 id="deleting-your-account">Deleting your account</h2>
         <p>
           In the app, open Account → Delete account. This immediately deletes
-          your account, all chats, messages, attached files, reports and
-          subscription records from our server, and the data stored on that
-          device. An active subscription is managed by Apple or Google — cancel
+          your account, all chats, messages, reports and subscription records
+          from our server, and the data stored on that device. The files you
+          attached in the chat are deleted from Cloudflare R2 right after; if
+          that fails, the deletion is retried automatically. An active subscription is managed by Apple or Google — cancel
           it in your store settings so you are not charged again.
         </p>
-        <p>Some data is kept for a limited time after that:</p>
+        <p>Some data is kept after that:</p>
         <ul>
+          <li>
+            <strong>Deleted account marker</strong>: we keep your former account number and the time of deletion, with no other data, so that the app on your other devices can tell the account was deleted and erase its local data.
+          </li>
           <li>
             <strong>AI usage</strong>: how much of the AI allowance the account
             used in the last 7 days is kept for 7–8 days, then deleted
-            automatically. It is stored under a one-way hash of your verified
-            email address and your Apple or Google account identifier (not the
+            automatically. It is stored in pseudonymised form, under a hash of
+            your verified email address and your Apple or Google account identifier (not the
             address itself), together with the former account number, only so
             that deleting and re-creating an account does not reset the plan
             limits (abuse prevention).
@@ -416,10 +435,11 @@
           <li>
             <strong>Sign in with Apple</strong>: when you delete an account that
             uses Sign in with Apple in the app on an iPhone or iPad, confirming
-            with Apple, we ask Apple to revoke the app’s access to your Apple ID.
+            with Apple, we ask Apple to revoke the app’s access to your Apple
+            Account.
             If you delete it another way (for example with an emailed code on
             Android), access is not revoked automatically: remove Mind Hub in
-            your Apple ID settings (Sign in with Apple) yourself.
+            your Apple Account settings (Sign in with Apple) yourself.
           </li>
           <li>
             <strong>Google Firebase (Analytics, Crashlytics) and AppsFlyer</strong>:
@@ -431,6 +451,18 @@
           <li>
             <strong>Anthropic</strong>: as described above, within 30 days unless
             flagged or required by law.
+          </li>
+          <li>
+            <strong>Server backups</strong>: our server database is backed up
+            automatically once a day. Each backup copy is deleted automatically
+            within 30 days, so data of a deleted account or chat may remain in
+            these copies until then (chat text in them stays encrypted). Backups
+            contain no attached files and are used only to recover the service after a failure, never to restore individual accounts or chats. Backup copies are kept by our hosting provider and may also be kept in Cloudflare R2.
+          </li>
+          <li>
+            <strong>Apple DeviceCheck</strong>: the two bits Apple stores for
+            your iPhone or iPad are not reset, so the device still counts as
+            having used its free AI account. They contain no personal data.
           </li>
           <li>
             <strong>Server request logs and report emails</strong>: within the
@@ -469,7 +501,7 @@
           <a href="/#delete-account">Delete account</a>
           <a href="mailto:support@mymindhub.app">Contact</a>
         </div>
-        <div class="lang"><a href="/privacy/" hreflang="en" lang="en" data-lang="en" title="English" aria-current="true">EN</a><a href="/ru/privacy/" hreflang="ru" lang="ru" data-lang="ru" title="Русский">RU</a><a href="/de/privacy/" hreflang="de" lang="de" data-lang="de" title="Deutsch">DE</a><a href="/uk/privacy/" hreflang="uk" lang="uk" data-lang="uk" title="Українська">UK</a><a href="/fr/privacy/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a><a href="/es/privacy/" hreflang="es" lang="es" data-lang="es" title="Español">ES</a></div>
+        <div class="lang"><a href="/privacy/" hreflang="en" lang="en" data-lang="en" title="English" aria-current="true">EN</a><a href="/ru/privacy/" hreflang="ru" lang="ru" data-lang="ru" title="Русский">RU</a><a href="/de/privacy/" hreflang="de" lang="de" data-lang="de" title="Deutsch">DE</a><a href="/uk/privacy/" hreflang="uk" lang="uk" data-lang="uk" title="Українська">UA</a><a href="/fr/privacy/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a><a href="/es/privacy/" hreflang="es" lang="es" data-lang="es" title="Español">ES</a></div>
       </footer>
     </div>
     <script>

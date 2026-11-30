@@ -223,7 +223,7 @@
           <a href="#privacy">Privacy</a>
           <a href="#support">Support</a>
           <a class="button" href="#support">Get help</a>
-          <div class="lang"><a href="/" hreflang="en" lang="en" data-lang="en" title="English" aria-current="true">EN</a><a href="/ru/" hreflang="ru" lang="ru" data-lang="ru" title="Русский">RU</a><a href="/de/" hreflang="de" lang="de" data-lang="de" title="Deutsch">DE</a><a href="/uk/" hreflang="uk" lang="uk" data-lang="uk" title="Українська">UK</a><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a><a href="/es/" hreflang="es" lang="es" data-lang="es" title="Español">ES</a></div>
+          <div class="lang"><a href="/" hreflang="en" lang="en" data-lang="en" title="English" aria-current="true">EN</a><a href="/ru/" hreflang="ru" lang="ru" data-lang="ru" title="Русский">RU</a><a href="/de/" hreflang="de" lang="de" data-lang="de" title="Deutsch">DE</a><a href="/uk/" hreflang="uk" lang="uk" data-lang="uk" title="Українська">UA</a><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a><a href="/es/" hreflang="es" lang="es" data-lang="es" title="Español">ES</a></div>
         </div>
       </nav>
 
@@ -232,7 +232,7 @@
           <h1>A diary and notes <span>your AI keeps for you</span></h1>
           <p>
             Mind Hub brings your diary, notes, journal, calendar, code projects and tables together —
-            with an AI assistant that can write, organise and update them when you ask.
+            with an AI assistant that can write and update your notes, diary pages, projects and tables when you ask.
           </p>
           <div class="actions">
             <span class="badge">
@@ -251,7 +251,7 @@
           <a class="card" href="#chat">
             <div class="icon"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1-4.6A8 8 0 1 1 21 12z"/><path class="dots" d="M9.5 12h.01M13 12h.01M16.5 12h.01"/></svg></div>
             <h3>AI chat</h3>
-            <p>Ask about your notes and plans. Attach notes, projects, tables, photos or files, or dictate by voice. The assistant can draft notes, projects and tables or update diary pages — nothing is saved until you tap.</p>
+            <p>Ask about your notes and plans. Attach notes, projects, tables, photos or files, or dictate by voice. The assistant can draft notes, projects and tables or update diary pages — nothing is saved until you confirm.</p>
           </a>
           <a class="card" href="#diary">
             <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg></div>
@@ -303,7 +303,7 @@
               <p class="sub">Talk to it like a person — it reads what you share and prepares changes you approve.</p>
               <ul class="ticks">
                 <li><strong>Attach anything:</strong> notes, projects, tables, photos, camera shots and files.</li>
-                <li><strong>It does the work:</strong> creates notes, projects and tables, updates diary pages — saved only when you tap.</li>
+                <li><strong>It does the work:</strong> creates notes, projects and tables, updates diary pages — saved only when you confirm.</li>
                 <li><strong>Full control:</strong> stop, copy, regenerate or edit a message and flip between versions.</li>
                 <li><strong>Dictation</strong> and a history of all your chats.</li>
               </ul>
@@ -452,7 +452,7 @@ document.getElementById('go')
             <div>
               <p class="kicker">Backup &amp; settings</p>
               <h3>Yours to keep</h3>
-              <p class="sub">Your data lives on your device, and moving it is one file.</p>
+              <p class="sub">Your notes, diary and the rest live on your device, and moving them is one file.</p>
               <ul class="ticks">
                 <li><strong>Backup to a single file</strong> — notes, diary, journal, projects, tables, media and settings.</li>
                 <li><strong>Restore</strong> on a new device or after reinstalling.</li>
@@ -472,12 +472,13 @@ document.getElementById('go')
       </section>
 
       <section id="privacy">
-        <h2>Your data, your device</h2>
+        <h2>Your entries stay on your device</h2>
         <p class="section-lead">The short version of our <a href="/privacy/">Privacy Policy</a>.</p>
         <ul class="points">
           <li><strong>Stored on your device</strong><span>Notes, diary, journal, projects and tables live on your device. Use Backup to keep a copy. Your AI chat history is also stored on our server.</span></li>
-          <li><strong>AI only with your permission</strong><span>The chat sends what you write or attach to our server and to Anthropic’s Claude model — only after you allow it. You can withdraw it in Settings → Privacy.</span></li>
+          <li><strong>AI only with your permission</strong><span>The chat sends what you write or attach, and the entries you let it read (diary, journal, calendar, notes, projects or tables), to our server and to Anthropic’s Claude model — only after you allow it. You can withdraw it in Settings → Privacy.</span></li>
           <li><strong>No ads, no selling</strong><span>We don’t show ads, sell your data or track you across other companies’ apps and websites.</span></li>
+          <li><strong>Analytics only if you allow it</strong><span>If you allow it, the app sends usage statistics and crash reports (Firebase), install attribution (AppsFlyer, without the advertising identifier) and device identifiers for purchase attribution (RevenueCat). This data is linked to your account and includes an approximate location from your IP address, but never your notes, diary or chats. Turn it off any time in Settings → Privacy.</span></li>
         </ul>
       </section>
 
@@ -486,7 +487,7 @@ document.getElementById('go')
         <p class="section-lead">
           Mind Hub is free to use, including the AI chat with a usage allowance. Plus, Pro and Max are
           auto-renewable subscriptions that raise the AI allowance and lift the limit on project notes;
-          Pro and Max also allow more projects and tables. Prices are shown in the app before you subscribe.
+          Pro and Max also remove the limit on projects and tables. Prices are shown in the app before you subscribe.
         </p>
         <ul class="points">
           <li><strong>Manage or cancel</strong><span>On iPhone or iPad: Settings → your name → Subscriptions. Cancel at least 24 hours before the period ends to avoid renewal.</span></li>
@@ -504,11 +505,11 @@ document.getElementById('go')
         </details>
         <details>
           <summary>Why does the AI chat ask for permission?</summary>
-          <p>To answer, the chat sends your messages and attachments to our server and to Anthropic. We ask before anything is sent, and you can turn it off any time in Settings → Privacy.</p>
+          <p>To answer, the chat sends your messages, your attachments and the entries you let it read (diary, journal, calendar, notes, projects or tables) to our server and to Anthropic. We ask before anything is sent, and you can turn it off any time in Settings → Privacy.</p>
         </details>
         <details>
           <summary>I reached the AI limit. What now?</summary>
-          <p>The allowance refreshes over time. Paid plans have a larger allowance.</p>
+          <p>The allowance refreshes over time. Paid plans have a larger allowance. On the Free plan, the AI chat is available to one account per device.</p>
         </details>
         <details>
           <summary>I forgot my password.</summary>
@@ -517,9 +518,10 @@ document.getElementById('go')
         <details id="delete-account">
           <summary>How do I delete my account?</summary>
           <p>
-            In the app open Account → Delete account and confirm. This deletes your account, chats, messages,
-            attached files, usage and subscription records from our server, and the data stored on that device.
-            Can’t open the app? Email <a href="mailto:support@mymindhub.app">support@mymindhub.app</a> from your
+            In the app open Account → Delete account and confirm with your password. If your account has no password, confirm with Apple or Google (if you sign in with them) or with a code we email you.
+            This deletes your account, chats, messages and subscription records from our server, your attached files from our file storage, and the data stored on that device.
+            Some records are kept for a limited time — for example, a hashed AI usage counter for up to 8 days and server backups for up to 30 days;
+            see the <a href="/privacy/">Privacy Policy</a>. Can’t open the app or confirm the deletion? Email <a href="mailto:support@mymindhub.app">support@mymindhub.app</a> from your
             account’s address. Deleting the account does not cancel a subscription — cancel it in your App Store subscriptions.
           </p>
         </details>
@@ -541,7 +543,7 @@ document.getElementById('go')
           <a href="#delete-account">Delete account</a>
           <a href="mailto:support@mymindhub.app">Contact</a>
         </div>
-        <div class="lang"><a href="/" hreflang="en" lang="en" data-lang="en" title="English" aria-current="true">EN</a><a href="/ru/" hreflang="ru" lang="ru" data-lang="ru" title="Русский">RU</a><a href="/de/" hreflang="de" lang="de" data-lang="de" title="Deutsch">DE</a><a href="/uk/" hreflang="uk" lang="uk" data-lang="uk" title="Українська">UK</a><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a><a href="/es/" hreflang="es" lang="es" data-lang="es" title="Español">ES</a></div>
+        <div class="lang"><a href="/" hreflang="en" lang="en" data-lang="en" title="English" aria-current="true">EN</a><a href="/ru/" hreflang="ru" lang="ru" data-lang="ru" title="Русский">RU</a><a href="/de/" hreflang="de" lang="de" data-lang="de" title="Deutsch">DE</a><a href="/uk/" hreflang="uk" lang="uk" data-lang="uk" title="Українська">UA</a><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a><a href="/es/" hreflang="es" lang="es" data-lang="es" title="Español">ES</a></div>
       </footer>
     </div>
     <script>
